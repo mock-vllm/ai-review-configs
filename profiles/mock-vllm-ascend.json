@@ -1,5 +1,7 @@
 {
   "repo": "mock-vllm/mock-vllm-ascend",
+  "source_repo": "vllm-project/vllm-ascend",
+  "source_branch": "main",
   "repo_aliases": ["vllm-project/vllm-ascend"],
   "community": "vllm-ascend",
   "language": "en",
