@@ -1,0 +1,36 @@
+{
+  "repo": "mock-vllm/mock-vllm-ascend",
+  "repo_aliases": ["vllm-project/vllm-ascend"],
+  "community": "vllm-ascend",
+  "language": "en",
+  "bot_brand": "infra-sieve",
+  "command_prefix": "/sieve",
+  "rules_dir": ".github/agent-review",
+  "labels_config": "communities/vllm-ascend/labels.json",
+  "prechecks_config": "communities/vllm-ascend/prechecks.json",
+  "knowledge_dir": "communities/vllm-ascend/context",
+  "feedback": {
+    "enabled": true,
+    "allowed_permissions": ["admin", "maintain", "write"],
+    "allowed_users": [],
+    "issue_repo": "mock-vllm/ai-review-service"
+  },
+  "kinds": ["issue", "pr"],
+  "skip_labels": ["ai-review:skip"],
+  "search_terms": [
+    "block_tables",
+    "prepare_inputs",
+    "CANN",
+    "ASCEND_HOME_PATH",
+    "old_scheduler"
+  ],
+  "relevant_paths": ["vllm_ascend/", "csrc/", "tests/", "docs/", "release_notes/"],
+  "max_related_issues": 50,
+  "verdict_labels": {
+    "actionable": "ai-review:actionable",
+    "needs_info": "ai-review:needs-info",
+    "likely_duplicate": "ai-review:likely-duplicate",
+    "needs_maintainer": "ai-review:maintainer",
+    "out_of_scope": "ai-review:out-of-scope"
+  }
+}

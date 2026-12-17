@@ -1,0 +1,166 @@
+{
+  "community": "vllm-ascend",
+  "version": "1",
+  "managed_prefixes": ["ai-review:", "impact:", "merge-risk:"],
+  "protected_labels": [],
+  "verdict_labels": {
+    "actionable": "ai-review:actionable",
+    "needs_info": "ai-review:needs-info",
+    "likely_duplicate": "ai-review:likely-duplicate",
+    "needs_maintainer": "ai-review:maintainer",
+    "out_of_scope": "ai-review:out-of-scope"
+  },
+  "priority_labels": [
+    {
+      "name": "P0",
+      "color": "b60205",
+      "description": "Emergency: accuracy corruption, security bypass, or core crash/hang"
+    },
+    {
+      "name": "P1",
+      "color": "d93f0b",
+      "description": "Urgent regression or major Ascend serving/accuracy defect"
+    },
+    {
+      "name": "P2",
+      "color": "fbca04",
+      "description": "Normal priority bug or improvement with bounded impact"
+    },
+    {
+      "name": "P3",
+      "color": "0e8a16",
+      "description": "Low-risk cleanup, docs, or speculative request"
+    }
+  ],
+  "impact_labels": [
+    {
+      "name": "impact:accuracy",
+      "color": "b60205",
+      "description": "Output accuracy, numerical divergence, or quantization error"
+    },
+    {
+      "name": "impact:crash-hang",
+      "color": "d93f0b",
+      "description": "NPU/HCCL/aclnn crash, hang, or startup failure"
+    },
+    {
+      "name": "impact:perf",
+      "color": "fbca04",
+      "description": "Throughput, latency, or graph capture performance regression"
+    },
+    {
+      "name": "impact:oom-kv",
+      "color": "c2e0c6",
+      "description": "HBM OOM, KV-cache pool/transfer leak, or admission stall"
+    },
+    {
+      "name": "impact:model-support",
+      "color": "1d76db",
+      "description": "Model family or speculative decoding support/regression"
+    },
+    {
+      "name": "impact:upstream-compat",
+      "color": "5319e7",
+      "description": "Upstream vLLM API or MRV2 compatibility"
+    },
+    {
+      "name": "impact:cann-compat",
+      "color": "006b75",
+      "description": "CANN, torch_npu, driver, or Ascend chip generation compatibility"
+    },
+    {
+      "name": "impact:security",
+      "color": "b60205",
+      "description": "Security boundary, credential, or supply-chain concern"
+    },
+    {
+      "name": "impact:other",
+      "color": "d4c5f9",
+      "description": "Other maintainer-visible impact"
+    }
+  ],
+  "merge_risk_labels": [
+    {
+      "name": "merge-risk: 🚨 custom-op",
+      "color": "b60205",
+      "description": "PR modifies Ascend custom ops, Triton, TileLang, or csrc kernels"
+    },
+    {
+      "name": "merge-risk: 🚨 aclgraph",
+      "color": "d93f0b",
+      "description": "PR modifies ACLGraph / torch compilation capture paths"
+    },
+    {
+      "name": "merge-risk: 🚨 distributed-pd",
+      "color": "d93f0b",
+      "description": "PR modifies HCCL / KV transfer / P-D disaggregation distributed paths"
+    },
+    {
+      "name": "merge-risk: 🚨 quantization",
+      "color": "e99695",
+      "description": "PR modifies W8A8 / quantization kernels or calibration logic"
+    },
+    {
+      "name": "merge-risk: 🚨 upstream-compat",
+      "color": "5319e7",
+      "description": "PR modifies upstream vLLM monkey patches or compatibility shims"
+    },
+    {
+      "name": "merge-risk: 🚨 compatibility",
+      "color": "006b75",
+      "description": "PR touches Ascend 310P or hardware/CANN compatibility paths"
+    },
+    {
+      "name": "merge-risk: 🚨 availability",
+      "color": "d93f0b",
+      "description": "PR carries service availability or crash/hang risk"
+    },
+    {
+      "name": "merge-risk: 🚨 security-boundary",
+      "color": "b60205",
+      "description": "PR crosses a security or trust boundary"
+    },
+    {
+      "name": "merge-risk: 🚨 automation",
+      "color": "fbca04",
+      "description": "PR modifies CI workflows or repository automation"
+    },
+    {
+      "name": "merge-risk: 🚨 other",
+      "color": "d4c5f9",
+      "description": "Other maintainer-visible PR merge risk"
+    }
+  ],
+  "deterministic_merge_risks": [
+    {
+      "label": "merge-risk: 🚨 custom-op",
+      "domains": ["triton", "tilelang"],
+      "file_globs": ["csrc/**", "vllm_ascend/_cann_ops_custom/**", "vllm_ascend/ops/**"]
+    },
+    {
+      "label": "merge-risk: 🚨 aclgraph",
+      "file_globs": ["vllm_ascend/compilation/**"]
+    },
+    {
+      "label": "merge-risk: 🚨 distributed-pd",
+      "file_globs": ["vllm_ascend/distributed/**"]
+    },
+    {
+      "label": "merge-risk: 🚨 quantization",
+      "file_globs": ["quantization/**", "**/quantization/**"]
+    },
+    {
+      "label": "merge-risk: 🚨 upstream-compat",
+      "domains": ["patch"],
+      "file_globs": ["vllm_ascend/patch/**"]
+    },
+    {
+      "label": "merge-risk: 🚨 compatibility",
+      "file_globs": ["vllm_ascend/_310p/**"]
+    },
+    {
+      "label": "merge-risk: 🚨 automation",
+      "file_globs": [".github/workflows/**"]
+    }
+  ]
+}

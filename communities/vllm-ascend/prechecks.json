@@ -1,0 +1,56 @@
+{
+  "community": "vllm-ascend",
+  "version": "1",
+  "prechecks": [
+    {
+      "rule_id": "L1#no-new-env-vars",
+      "severity": "MUST-FIX",
+      "kind": "diff_added_regex",
+      "file_globs": ["vllm_ascend/**/*.py"],
+      "exclude_globs": ["vllm_ascend/envs.py"],
+      "pattern": "\\bos\\.(?:environ|getenv)\\b",
+      "reason": "Diff adds direct `os.environ` / `os.getenv` access outside `vllm_ascend/envs.py`; verify whether typed `ascend_config.py` additional config should be used instead."
+    },
+    {
+      "rule_id": "L1#no-item-sync",
+      "severity": "MUST-FIX",
+      "kind": "diff_added_regex",
+      "file_globs": [
+        "vllm_ascend/worker/**/*.py",
+        "vllm_ascend/attention/**/*.py",
+        "vllm_ascend/ops/**/*.py",
+        "vllm_ascend/compilation/**/*.py"
+      ],
+      "pattern": "\\.item\\(\\s*\\)",
+      "reason": "Diff adds `.item()` on a potential NPU hot path; verify whether it forces an NPU->CPU sync blocking AsyncScheduler."
+    },
+    {
+      "rule_id": "L1#patch-justified",
+      "severity": "MUST-FIX",
+      "kind": "file_touched",
+      "file_globs": ["vllm_ascend/patch/**"],
+      "reason": "PR modifies upstream monkey-patch surface (`vllm_ascend/patch/`); verify minimal scope, catalog registration, and upstream removal plan."
+    },
+    {
+      "rule_id": "L2-exec#310p-parity",
+      "severity": "SHOULD-FIX",
+      "kind": "companion_path_missing",
+      "when_file_globs": [
+        "vllm_ascend/worker/v2/model_runner.py",
+        "vllm_ascend/worker/worker.py",
+        "vllm_ascend/attention/**"
+      ],
+      "require_any_glob": ["vllm_ascend/_310p/**"],
+      "reason": "PR modifies core worker/attention stack without touching `vllm_ascend/_310p/`; verify `L2-exec#override-contract` and whether 310P stack needs companion updates."
+    },
+    {
+      "rule_id": "L1#release-note",
+      "severity": "SHOULD-FIX",
+      "kind": "companion_path_missing",
+      "when_file_globs": ["vllm_ascend/**", "csrc/**"],
+      "require_any_glob": ["release_notes/fragments/**"],
+      "skip_if_domains": ["release-note"],
+      "reason": "PR changes production code without a `release_notes/fragments/<PR>.yaml`; verify whether this change is user-facing and requires a release note fragment."
+    }
+  ]
+}
