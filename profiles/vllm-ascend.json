@@ -30,6 +30,7 @@
     "needs_info": "ai-review:needs-info",
     "likely_duplicate": "ai-review:likely-duplicate",
     "needs_maintainer": "ai-review:maintainer",
+    "needs_product_decision": "ai-review:needs-product-decision",
     "out_of_scope": "ai-review:out-of-scope"
   }
 }
