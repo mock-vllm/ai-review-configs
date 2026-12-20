@@ -63,6 +63,20 @@ function validateLabelsFile(relPath) {
       }
     });
   }
+  if (data.deterministic_components !== undefined) {
+    if (!Array.isArray(data.deterministic_components)) {
+      fail(relPath, "deterministic_components must be an array when provided");
+    } else {
+      data.deterministic_components.forEach((rule, idx) => {
+        if (!rule || typeof rule.label !== "string" || !rule.label.trim()) {
+          fail(relPath, `deterministic_components[${idx}].label must be a non-empty string`);
+        }
+        if (typeof rule?.color === "string" && !HEX_RE.test(rule.color.replace(/^#/, ""))) {
+          fail(relPath, `deterministic_components[${idx}].color (${rule.color}) must be a 6-digit hex color`);
+        }
+      });
+    }
+  }
 }
 
 function validatePrechecksFile(relPath) {

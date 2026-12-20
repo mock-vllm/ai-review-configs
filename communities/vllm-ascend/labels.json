@@ -2,7 +2,15 @@
   "community": "vllm-ascend",
   "version": "1",
   "managed_prefixes": ["ai-review:", "impact:", "merge-risk:"],
-  "protected_labels": [],
+  "protected_labels": [
+    "security",
+    "rfc",
+    "good first issue",
+    "help wanted",
+    "wontfix",
+    "duplicate",
+    "invalid"
+  ],
   "verdict_labels": {
     "actionable": "ai-review:actionable",
     "needs_info": "ai-review:needs-info",
@@ -162,6 +170,62 @@
     {
       "label": "merge-risk: 🚨 automation",
       "file_globs": [".github/workflows/**"]
+    }
+  ],
+  "deterministic_components": [
+    {
+      "label": "310p",
+      "color": "006b75",
+      "description": "Ascend 310P hardware compatibility and override stack",
+      "file_globs": ["vllm_ascend/_310p/**"]
+    },
+    {
+      "label": "aclgraph",
+      "color": "d93f0b",
+      "description": "ACLGraph / torch compilation capture and replay",
+      "file_globs": ["vllm_ascend/compilation/**"]
+    },
+    {
+      "label": "quantization",
+      "color": "e99695",
+      "description": "Quantization schemes, W8A8/W8A16 kernels, and calibration",
+      "file_globs": ["vllm_ascend/quantization/**", "**/quantization/**"]
+    },
+    {
+      "label": "module:ops",
+      "color": "1d76db",
+      "description": "Ascend custom operators, Triton/TileLang, and csrc kernels",
+      "file_globs": ["vllm_ascend/ops/**", "csrc/**", "vllm_ascend/_cann_ops_custom/**"]
+    },
+    {
+      "label": "pd-disaggregation",
+      "color": "5319e7",
+      "description": "Prefill-Decode disaggregation and KV transfer connectors",
+      "file_globs": ["vllm_ascend/distributed/kv_transfer/**", "**/*kv_transfer*", "**/*mooncake*"]
+    },
+    {
+      "label": "kv-cache-pool",
+      "color": "0e8a16",
+      "description": "KV cache pool, MemCache, and AscendStore",
+      "file_globs": ["**/*kv_pool*", "**/*memcache*", "**/*ascend_store*"]
+    },
+    {
+      "label": "mtp/speculative-decode",
+      "color": "fbca04",
+      "description": "MTP, EAGLE, and speculative decoding",
+      "file_globs": ["vllm_ascend/spec_decode/**", "**/*spec_decode*"]
+    },
+    {
+      "label": "eplb",
+      "color": "bfd4f2",
+      "description": "Expert parallel load balancing (EPLB)",
+      "file_globs": ["vllm_ascend/eplb/**", "**/*eplb*"]
+    },
+    {
+      "label": "documentation",
+      "color": "0075ca",
+      "description": "Documentation and user guides",
+      "file_globs": ["docs/**"]
     }
   ]
 }
