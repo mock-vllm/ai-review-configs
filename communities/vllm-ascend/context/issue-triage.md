@@ -10,9 +10,13 @@ For bug reports that lack sufficient source-level reproduction, check whether th
 - Ascend device model & topology (e.g. 910B / A2 / A3 / 310P / 950DT, TP/DP/PP/PCP/DCP/EP)
 - minimal launch command, config flags, and full error traceback / operator error code
 
-**Multi-card / NPU hardware scripts count as valid reproductions:**
-- A self-contained multi-NPU or multi-node `vllm serve` command / Python script with a public model configuration and clear error output or accuracy comparison counts as a valid reproduction, even though the review runner cannot execute NPU workloads locally. Never ask the reporter for a single-card CPU reproduction solely because multiple NPUs are required.
-- Missing reproduction must not block escalation of credible high-severity defects: when a report provides concrete mechanistic or comparative evidence of accuracy corruption, hang, or crash, route to `ai-review:maintainer` alongside a targeted info request rather than burying it under `ai-review:needs-info`.
+**Multi-card / NPU hardware scripts count as valid reproductions (`reproductionStatus` grading):**
+- Use `reproduced` only when a pure-Python / config / import failure was actually executed and reproduced inside the CPU sandbox.
+- Use `source_reproducible` when current `main` source call chains statically prove the defect path without executing NPU hardware.
+- Use `needs_npu_repro` (routes to `ai-review:needs-npu-repro`) when the reporter provided complete steps (such as a multi-NPU `vllm serve` command or standalone `torch_npu` script, versions, and error/accuracy details) but localizing the root cause requires live Ascend NPU hardware (`aclnn` / `ACLGraph` / `HCCL` / 910B / 310P). Never ask the reporter for a single-card CPU reproduction solely because multiple NPUs are required.
+- Use `insufficient_info` (routes to `ai-review:needs-info`) when essential reproduction inputs (versions, launch command/minimal script, or error traceback) are missing. However, missing reproduction must not block escalation of credible high-severity defects: when concrete mechanistic or comparative evidence points to accuracy corruption, hang, or crash, set `maintainerDecision.required = true` alongside a targeted info request.
+- Use `not_reproduced` when current `main` source proves the defect is already fixed or the reported behavior matches documented expectations.
+- Use `not_applicable` for non-bug items (RFCs, feature requests, refactoring trackers, docs).
 
 ## External file & private weight download policy
 
