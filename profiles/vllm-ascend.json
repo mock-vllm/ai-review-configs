@@ -29,6 +29,8 @@
     "actionable": "ai-review:actionable",
     "needs_info": "ai-review:needs-info",
     "needs_npu_repro": "ai-review:needs-npu-repro",
+    "fixed_on_main": "ai-review:fixed-on-main",
+    "has_open_pr": "ai-review:has-open-pr",
     "likely_duplicate": "ai-review:likely-duplicate",
     "needs_maintainer": "ai-review:maintainer",
     "needs_product_decision": "ai-review:needs-product-decision",

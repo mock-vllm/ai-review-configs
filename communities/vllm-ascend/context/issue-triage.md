@@ -18,6 +18,11 @@ For bug reports that lack sufficient source-level reproduction, check whether th
 - Use `not_reproduced` when current `main` source proves the defect is already fixed or the reported behavior matches documented expectations.
 - Use `not_applicable` for non-bug items (RFCs, feature requests, refactoring trackers, docs).
 
+## Fixed-on-main & open candidate PR routing
+
+- **Fixed on `main` (`implemented_on_main` / `mostly_implemented_on_main` → `ai-review:fixed-on-main`)**: when a verified `fixedSha` (and optional `fixedRelease`) on current `main` already resolves the reported issue and no active release-branch backport is required, recommend `close` with `implemented_on_main` so maintainers can skip investigation and point the reporter to upgrade.
+- **Open candidate fix / backport PR (`rootCauseCluster.members` with `relationship: "fixed_by_candidate"` → `ai-review:has-open-pr`)**: when an active issue (including an active release-branch backport request) already has an open PR addressing it, keep it open with `workCandidate: "none"` and record the PR under `rootCauseCluster.members` with `relationship: "fixed_by_candidate"`. Do not queue a duplicate fix PR; if the open PR is unproven on NPU hardware or root cause has not converged, still escalate via `maintainerDecision.required = true`.
+
 ## External file & private weight download policy
 
 - Inspect whether the reproduction depends on downloading external attachments or private storage links (e.g. Baidu Netdisk, Google Drive, Dropbox, OneDrive, Mega, WeTransfer, or raw `.safetensors`, `.pt`, `.pth`, `.pkl`, `.onnx`, `.bin`, `.zip` archives) without a minimal self-contained script.
