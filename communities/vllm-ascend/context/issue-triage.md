@@ -49,3 +49,31 @@ Always classify impact and component ownership by **where the code fix needs to 
 - **Operator / tiling / ACLGraph failures** (e.g. `aclnn*` errors, `EZ1008`, `EZ0024`, error `561`, graph capture mismatch): classify as `impact:crash-hang`, check `vllm_ascend/ops/`, `vllm_ascend/attention/`, and `vllm_ascend/worker/model_runner*.py`.
 - **KV cache / P/D disaggregation / HCCL failures** (e.g. `AscendStoreConnector`, `MooncakeHybridConnector`, `TransferEngine`, `InitTransManager`): classify as `impact:oom-kv` or `impact:crash-hang`, and flag `merge-risk: 🚨 distributed-pd` on PRs.
 - **Upstream boundary**: distinguish bugs caused by `vllm-ascend` adapter code from pure upstream `vllm-project/vllm` or closed-source CANN driver defects.
+
+## Responsibility area routing (`areaLabel` — mutually exclusive, pick exactly one)
+
+Every issue MUST be assigned **exactly one** mutually exclusive `area:*` label (choose the highest-precedence, most relevant owner area). Follow this strict precedence order:
+
+1. **Layer 0 — CI first (`area:ci`)**:
+   - Pure CI/CD workflow, daily test failure, lint/mypy gate, or build-pipeline infrastructure issues route to `area:ci` first.
+   - **Documentation issues follow their target module** (do NOT separate docs into a standalone area; if a doc issue is about Qwen, route to `area:qwen`; if about PD, route to `area:pd-graph`; only generic repo-wide docs use `area:misc`).
+2. **Layer 1a — Appliance / Machine (`area:appliance`)**:
+   - Route to `area:appliance` **only when** `650e` or `850e` (or Ascend appliance/all-in-one machine) is explicitly mentioned.
+3. **Layer 1b — Specialized Chip (`area:a5-950`, `area:310p`)**:
+   - `area:a5-950`: Ascend `A5` / `950` / `950PR` / `950DT` chip-specific issues or RFCs.
+   - `area:310p`: Ascend `310P` hardware or `vllm_ascend/_310p/` issues.
+   - Standard mainline chips (`910B`, `A2`, `A3`) do NOT stop at Layer 1; continue to Layer 2/3.
+4. **Layer 2 — Single Model Family (`area:deepseek`, `area:glm`, `area:kimi`, `area:step-mistral`, `area:qwen`)**:
+   - Route to the model area when the issue specifically targets **one** of these 5 model families (including its VL/multimodal variant: DeepSeek-VL → `area:deepseek`, GLM-4V → `area:glm`, Kimi-VL → `area:kimi`, Qwen-VL → `area:qwen`).
+   - **Multi-model sink rule**: if an issue involves **2 or more models** (e.g., affects both DeepSeek and Qwen) or is model-agnostic, **sink down to Layer 3 (Framework / Quant / Ops)**.
+5. **Layer 3 — Framework, Quantization, and Operators**:
+   - `area:pd-graph`: PD disaggregation, KV transfer connectors (Mooncake/PD proxy), PrefixCache, and ACLGraph / torch.compile graph mode.
+   - `area:kv-spec`: Core KV cache management/layout/block tables and speculative decoding (`MTP`, `EAGLE`).
+   - `area:moe-parallel`: `EPLB`/`DPLB`, framework-level `Fused MoE` (when **no** specific Triton/CANN/aclnn/TileLang kernel is implicated), `SP` (sequence parallelism), fine-grained TP, and post-processing/sampler.
+   - `area:long-seq`: Long-sequence / context parallel (`PCP`/`DCP`), `LayerSplit`, and `Engram` (keep separate from `SP`).
+   - `area:kv-pool`: KV cache pooling, KV offload, `MemCache`, and `AscendStore`.
+   - `area:main2main`: Upstream `vLLM` main-to-main sync, `vllm_ascend/patch/`, and MRV2 migration/compatibility.
+   - `area:quant`: Quantization schemes (`W8A8`, `W4A8`, `MXFP8`, `Int8`/`FP8` KV quant), scales, and calibration.
+   - `area:ops`: Custom Ascend operators, `csrc/`, `vllm_ascend/ops/`, `CANN`/`aclnn`, `Triton`, `TileLang` kernels — **including `Fused MoE` issues that specifically implicate Triton, CANN, aclnn, or TileLang kernels**.
+6. **Layer 4 — Fallback (`area:misc`)**:
+   - Use `area:misc` when none of the above clearly applies (e.g., generic installation/packaging/CANN env issues, generic repo docs, unlisted niche models without a specific Layer 3 subsystem, or cross-repo `vllm-omni` / `Motor` / edge-inference issues).

@@ -63,6 +63,26 @@ function validateLabelsFile(relPath) {
       }
     });
   }
+  if (data.area_labels !== undefined) {
+    if (!Array.isArray(data.area_labels)) {
+      fail(relPath, "area_labels must be an array when provided");
+    } else {
+      data.area_labels.forEach((spec, idx) => {
+        if (!spec || typeof spec.name !== "string" || !spec.name.trim()) {
+          fail(relPath, `area_labels[${idx}].name must be a non-empty string`);
+          return;
+        }
+        const name = spec.name.trim();
+        if (seenNames.has(name)) {
+          fail(relPath, `Duplicate label name: ${name}`);
+        }
+        seenNames.add(name);
+        if (typeof spec.color === "string" && !HEX_RE.test(spec.color.replace(/^#/, ""))) {
+          fail(relPath, `area_labels[${idx}].color (${spec.color}) must be a 6-digit hex color`);
+        }
+      });
+    }
+  }
   if (data.deterministic_components !== undefined) {
     if (!Array.isArray(data.deterministic_components)) {
       fail(relPath, "deterministic_components must be an array when provided");

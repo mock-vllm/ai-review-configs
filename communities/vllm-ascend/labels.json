@@ -1,7 +1,7 @@
 {
   "community": "vllm-ascend",
   "version": "1",
-  "managed_prefixes": ["ai-review:", "impact:", "merge-risk:"],
+  "managed_prefixes": ["ai-review:", "impact:", "merge-risk:", "area:"],
   "protected_labels": [
     "security",
     "rfc",
@@ -89,6 +89,98 @@
       "name": "impact:other",
       "color": "d4c5f9",
       "description": "Other maintainer-visible impact"
+    }
+  ],
+  "area_labels": [
+    {
+      "name": "area:ci",
+      "color": "2f363d",
+      "description": "L0 CI/CD pipelines, workflows, daily test failures, lint/mypy gates, and build engineering"
+    },
+    {
+      "name": "area:appliance",
+      "color": "6f42c1",
+      "description": "L1a Ascend appliance / all-in-one server (triggered when 650e or 850e is mentioned)"
+    },
+    {
+      "name": "area:a5-950",
+      "color": "006b75",
+      "description": "L1b Ascend A5 / 950 / 950PR / 950DT chip-specific adaptation and compatibility"
+    },
+    {
+      "name": "area:310p",
+      "color": "0e8a8a",
+      "description": "L1b Ascend 310P hardware adaptation, _310p/ stack, and 310P feature constraints"
+    },
+    {
+      "name": "area:deepseek",
+      "color": "1d76db",
+      "description": "L2 Single-model DeepSeek family issues (DeepSeek-V2/V3/V4/R1 and DeepSeek-VL)"
+    },
+    {
+      "name": "area:glm",
+      "color": "1d76db",
+      "description": "L2 Single-model GLM family issues (GLM-4/4.5/5 and GLM-4V)"
+    },
+    {
+      "name": "area:kimi",
+      "color": "1d76db",
+      "description": "L2 Single-model Kimi family issues (Kimi-K2/K3 and Kimi-VL)"
+    },
+    {
+      "name": "area:step-mistral",
+      "color": "1d76db",
+      "description": "L2 Single-model Step or Mistral family issues"
+    },
+    {
+      "name": "area:qwen",
+      "color": "1d76db",
+      "description": "L2 Single-model Qwen family issues (Qwen2.5/3/3.5/3.6/3.8/4 and Qwen-VL)"
+    },
+    {
+      "name": "area:pd-graph",
+      "color": "0e8a16",
+      "description": "L3 PD disaggregation, prefix caching, and ACLGraph / torch.compile graph mode"
+    },
+    {
+      "name": "area:kv-spec",
+      "color": "0e8a16",
+      "description": "L3 Core KV cache management/layout and speculative decoding (MTP, EAGLE)"
+    },
+    {
+      "name": "area:moe-parallel",
+      "color": "0e8a16",
+      "description": "L3 EPLB/DPLB, framework Fused MoE (without Triton/CANN), SP, fine-grained TP, post-processing/sampler"
+    },
+    {
+      "name": "area:long-seq",
+      "color": "0e8a16",
+      "description": "L3 Long-sequence / context parallel (PCP/DCP), LayerSplit, and Engram (separate from SP)"
+    },
+    {
+      "name": "area:kv-pool",
+      "color": "0e8a16",
+      "description": "L3 KV cache pooling, KV offload, MemCache, and AscendStore"
+    },
+    {
+      "name": "area:main2main",
+      "color": "0e8a16",
+      "description": "L3 Upstream vLLM main-to-main sync, compatibility patches, and MRV2 migration"
+    },
+    {
+      "name": "area:quant",
+      "color": "d93f0b",
+      "description": "L3 Quantization schemes (W8A8/W4A8/MXFP8/KV quant), scales, and calibration"
+    },
+    {
+      "name": "area:ops",
+      "color": "b60205",
+      "description": "L3 Ascend custom operators, CANN/aclnn, Triton, TileLang, csrc kernels (incl. Triton/CANN Fused MoE)"
+    },
+    {
+      "name": "area:misc",
+      "color": "cfd3d7",
+      "description": "L4 General or niche issues outside the modules above (install/env, generic docs, unlisted models, cross-repo)"
     }
   ],
   "merge_risk_labels": [
