@@ -155,6 +155,33 @@ if (!existsSync(profilesDir)) {
         fail(rel, `filename ${file} does not match repo slug ${expectedSlug}`);
       }
     }
+    if (profile.pr_size_policy !== undefined) {
+      const p = profile.pr_size_policy;
+      if (!p || typeof p !== "object" || Array.isArray(p)) {
+        fail(rel, "pr_size_policy must be an object");
+      } else {
+        for (const numField of [
+          "hard_max_changed_lines",
+          "focused_max_changed_lines",
+          "focused_max_changed_files",
+          "inline_diff_max_bytes",
+        ]) {
+          if (
+            p[numField] !== undefined &&
+            (!Number.isInteger(p[numField]) || p[numField] <= 0)
+          ) {
+            fail(rel, `pr_size_policy.${numField} must be a positive integer`);
+          }
+        }
+        if (
+          p.exempt_labels !== undefined &&
+          (!Array.isArray(p.exempt_labels) ||
+            p.exempt_labels.some((s) => typeof s !== "string" || !s.trim()))
+        ) {
+          fail(rel, "pr_size_policy.exempt_labels must be an array of non-empty strings");
+        }
+      }
+    }
     if (profile.labels_config) validateLabelsFile(profile.labels_config);
     if (profile.prechecks_config) validatePrechecksFile(profile.prechecks_config);
     if (profile.knowledge_dir) {

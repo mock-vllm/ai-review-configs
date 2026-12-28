@@ -25,6 +25,13 @@
   ],
   "relevant_paths": ["vllm_ascend/", "csrc/", "tests/", "docs/", "release_notes/"],
   "max_related_issues": 50,
+  "pr_size_policy": {
+    "hard_max_changed_lines": 20000,
+    "focused_max_changed_lines": 3000,
+    "focused_max_changed_files": 50,
+    "inline_diff_max_bytes": 80000,
+    "exempt_labels": ["size: accepted-large", "ai-review:skip"]
+  },
   "verdict_labels": {
     "actionable": "ai-review:actionable",
     "needs_info": "ai-review:needs-info",
@@ -34,6 +41,7 @@
     "likely_duplicate": "ai-review:likely-duplicate",
     "needs_maintainer": "ai-review:maintainer",
     "needs_product_decision": "ai-review:needs-product-decision",
-    "out_of_scope": "ai-review:out-of-scope"
+    "out_of_scope": "ai-review:out-of-scope",
+    "oversized": "ai-review:oversized"
   }
 }
