@@ -12,7 +12,12 @@
     "enabled": true,
     "allowed_permissions": ["admin", "maintain", "write"],
     "allowed_users": [],
-    "issue_repo": "mock-vllm/ai-review-service"
+    "issue_repo": "mock-vllm/ai-review-service",
+    "label_override": {
+      "enabled": true,
+      "mode": "allowlist_only",
+      "allowed_users": ["drizzlezyk", "Xuyzhen"]
+    }
   },
   "kinds": ["issue", "pr"],
   "skip_labels": ["ai-review:skip"],
